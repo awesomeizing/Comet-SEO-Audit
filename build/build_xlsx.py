@@ -255,6 +255,46 @@ for row in ws6.iter_rows(min_row=2, min_col=1, max_col=1):
 style_body(ws6)
 auto_width(ws6)
 
+# ── Tab 7: Content Calendar ──
+ws7 = wb.create_sheet("Content Calendar")
+ws7.append(["Week", "Article Title", "Target Keyword", "Search Intent", "Est. Difficulty", "Target Word Count", "Status", "Notes"])
+calendar_data = [
+    [6, "Best Sneakers Under ₹5,000 in India (2025 Buyer's Guide)", "best sneakers under 5000 India", "Commercial / Informational", "Medium", 1500, "Published ✓", "Full article written as audit deliverable"],
+    [6, "The 7 Best Indian Sneaker Brands of 2025", "Indian sneaker brands", "Informational", "Medium", 1500, "Published ✓", "Full article written as audit deliverable"],
+    [7, "Sneakers for College Students in India: What to Buy, What to Skip", "sneakers for college students India", "Informational", "Low", 1200, "Published ✓", "Full article written as audit deliverable"],
+    [7, "How to Clean White Sneakers (And Keep Them Clean)", "how to clean white sneakers India", "Informational", "Low", 1000, "Planned", "Link to care page, X-Lows white colourways"],
+    [9, "Best White Sneakers for Men in India 2025", "white sneakers men India", "Commercial", "Medium", 1200, "Planned", "Link to /collections/all-white-collection"],
+    [9, "Comet Sneakers: An Honest Review", "comet sneakers review", "Informational", "Low", 1000, "Planned", "Testimonials, review format, trust signals"],
+    [10, "Everyday Sneaker Style Guide for Indian Men", "everyday sneakers men India", "Informational", "Medium", 1500, "Planned", "Style pairings, internal links to collections"],
+    [10, "Running Shoes vs Lifestyle Sneakers: What's the Difference?", "running shoes vs sneakers", "Informational", "Medium", 1200, "Planned", "Comparison article, link to Apex collection"],
+]
+for row in calendar_data:
+    ws7.append(row)
+style_header(ws7)
+for row in ws7.iter_rows(min_row=2, min_col=7, max_col=7):
+    for cell in row:
+        if "Published" in str(cell.value): cell.fill = PASS_FILL
+        elif "Planned" in str(cell.value): cell.fill = PatternFill(start_color="D6EAF8", end_color="D6EAF8", fill_type="solid")
+style_body(ws7)
+auto_width(ws7)
+
+# ── Tab 8: Blog Articles ──
+ws8 = wb.create_sheet("Blog Articles")
+ws8.append(["#", "Article Title", "Target Keyword", "Search Intent", "Est. Word Count", "Status", "File"])
+blog_data = [
+    [1, "Best Sneakers Under ₹5,000 in India (2025 Buyer's Guide)", "best sneakers under 5000 India", "Commercial / Informational", "1,750+", "Published ✓", "blog-articles/01-best-sneakers-under-5000-india.md"],
+    [2, "The 7 Best Indian Sneaker Brands of 2025", "Indian sneaker brands", "Informational", "1,900+", "Published ✓", "blog-articles/02-best-indian-sneaker-brands-2025.md"],
+    [3, "Sneakers for College Students in India: What to Buy, What to Skip", "sneakers for college students India", "Informational", "1,600+", "Published ✓", "blog-articles/03-sneakers-for-college-students-india.md"],
+]
+for row in blog_data:
+    ws8.append(row)
+style_header(ws8)
+for row in ws8.iter_rows(min_row=2, min_col=6, max_col=6):
+    for cell in row:
+        if "Published" in str(cell.value): cell.fill = PASS_FILL
+style_body(ws8)
+auto_width(ws8)
+
 # ── Save ──
 wb.save(str(OUT))
 print(f"xlsx  {OUT}")
