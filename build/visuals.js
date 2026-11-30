@@ -82,4 +82,74 @@ sheets.push({ key: "04-roadmap", html: `
   <div class="foot"><span>Independent educational audit · not affiliated with Comet</span><span>wearcomet.com</span></div>
 `});
 
+// ── 05 Keyword Strategy Map ──
+const intentColors = { Commercial: "#0F7B5A", Informational: "#1F4FD1", Navigational: "#A15C00" };
+sheets.push({ key: "05-keyword-strategy", html: `
+  <div class="kicker">COMET SEO AUDIT</div>
+  <h1>Keyword Opportunity Map</h1>
+  <div class="sub">${D.keywords.length} target keywords identified across 3 intent types</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; margin-top:28px;">
+    <div>
+      <div style="font:700 11px Inter; letter-spacing:.1em; text-transform:uppercase; color:var(--pass); margin-bottom:12px; border-bottom:2px solid var(--pass); padding-bottom:6px;">Commercial (${D.keywords.filter(k=>k.intent==="Commercial").length})</div>
+      ${D.keywords.filter(k=>k.intent==="Commercial").map(k=>`<div style="padding:8px 10px; background:#f4f9f7; border-radius:8px; margin-bottom:8px; font-size:14px; border-left:3px solid var(--pass);"><strong>${esc(k.keyword)}</strong><br><span style="font-size:11px; color:var(--muted);">${esc(k.difficulty)} difficulty · ${esc(k.page.substring(0,30))}</span></div>`).join("")}
+    </div>
+    <div>
+      <div style="font:700 11px Inter; letter-spacing:.1em; text-transform:uppercase; color:var(--info); margin-bottom:12px; border-bottom:2px solid var(--info); padding-bottom:6px;">Informational (${D.keywords.filter(k=>k.intent==="Informational").length})</div>
+      ${D.keywords.filter(k=>k.intent==="Informational").map(k=>`<div style="padding:8px 10px; background:#f0f4ff; border-radius:8px; margin-bottom:8px; font-size:14px; border-left:3px solid var(--info);"><strong>${esc(k.keyword)}</strong><br><span style="font-size:11px; color:var(--muted);">${esc(k.difficulty)} difficulty · ${esc(k.status.substring(0,30))}</span></div>`).join("")}
+    </div>
+    <div>
+      <div style="font:700 11px Inter; letter-spacing:.1em; text-transform:uppercase; color:var(--warn); margin-bottom:12px; border-bottom:2px solid var(--warn); padding-bottom:6px;">Navigational (${D.keywords.filter(k=>k.intent==="Navigational").length})</div>
+      ${D.keywords.filter(k=>k.intent==="Navigational").map(k=>`<div style="padding:8px 10px; background:#fffbf0; border-radius:8px; margin-bottom:8px; font-size:14px; border-left:3px solid var(--warn);"><strong>${esc(k.keyword)}</strong><br><span style="font-size:11px; color:var(--muted);">${esc(k.difficulty)} difficulty</span></div>`).join("")}
+    </div>
+  </div>
+  <div class="foot"><span>Independent educational audit · not affiliated with Comet</span><span>wearcomet.com · ${D.brand.crawlDate}</span></div>
+`});
+
+// ── 06 Competitor Comparison ──
+sheets.push({ key: "06-competitor-landscape", html: `
+  <div class="kicker">COMET SEO AUDIT</div>
+  <h1>Competitor SEO Landscape</h1>
+  <div class="sub">India's sneaker e-commerce SEO positioning</div>
+  <div style="margin-top:28px; display:grid; gap:16px;">
+    ${D.competitors.map(c => `<div style="display:grid; grid-template-columns:200px 1fr 1fr; gap:20px; padding:20px; background:var(--mist); border-radius:14px; align-items:center;">
+      <div>
+        <div style="font:700 20px 'Space Grotesk'; color:var(--navy);">${esc(c.name)}</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">${esc(c.domain)}</div>
+      </div>
+      <div>
+        <div style="font:700 9px Inter; letter-spacing:.1em; text-transform:uppercase; color:var(--pass); margin-bottom:4px;">Strength</div>
+        <div style="font-size:13px;">${esc(c.strength)}</div>
+      </div>
+      <div>
+        <div style="font:700 9px Inter; letter-spacing:.1em; text-transform:uppercase; color:var(--warn); margin-bottom:4px;">Gap / Weakness</div>
+        <div style="font-size:13px;">${esc(c.weakness)}</div>
+      </div>
+    </div>`).join("")}
+  </div>
+  <div class="foot"><span>Independent educational audit · not affiliated with Comet</span><span>wearcomet.com</span></div>
+`});
+
+// ── 07 Blog Content Strategy ──
+sheets.push({ key: "07-blog-content-strategy", html: `
+  <div class="kicker">COMET SEO AUDIT</div>
+  <h1>Blog Content Strategy</h1>
+  <div class="sub">3 articles written + 5 planned for 90-day roadmap</div>
+  <div style="margin-top:24px;">
+    ${D.blogArticles.map((a, i) => `<div style="display:grid; grid-template-columns:60px 1fr auto; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); align-items:start;">
+      <div style="width:50px; height:50px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center; font:700 20px 'Space Grotesk'; color:#fff;">${i+1}</div>
+      <div>
+        <div style="font:700 15px 'Space Grotesk'; color:var(--navy); margin-bottom:4px;">${esc(a.title)}</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${esc(a.description)}</div>
+        <div style="font-size:11px;"><span style="background:var(--sky); padding:2px 8px; border-radius:4px; color:var(--navy); font-weight:600;">${esc(a.keyword)}</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font:700 24px 'Space Grotesk'; color:var(--accent);">${a.wordCount.toLocaleString()}+</div>
+        <div style="font-size:10px; color:var(--muted);">words</div>
+        <div style="margin-top:6px;"><span class="badge pass">Published</span></div>
+      </div>
+    </div>`).join("")}
+  </div>
+  <div class="foot"><span>Independent educational audit · not affiliated with Comet</span><span>wearcomet.com</span></div>
+`});
+
 module.exports = { sheets };
