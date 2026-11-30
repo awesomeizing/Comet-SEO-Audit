@@ -210,6 +210,66 @@ function render(CSS) {
   }
   h += `</div>`;
 
+  // ── Blog Articles Produced ──
+  h += `<div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">SEO Blog Articles — Produced for This Audit</h2>
+    <p style="margin-bottom:16px;">Three complete, keyword-targeted blog articles were written as part of this audit to demonstrate content strategy recommendations. Each targets a high-value informational or commercial query in the Indian sneaker market.</p>
+    <table class="t">
+      <tr><th>Article</th><th>Target Keyword</th><th>Intent</th><th>Word Count</th></tr>`;
+  for (const a of D.blogArticles) {
+    h += `<tr>
+      <td><strong>${esc(a.title)}</strong><br><span class="small muted">${esc(a.description)}</span></td>
+      <td>${esc(a.keyword)}</td>
+      <td>${esc(a.intent)}</td>
+      <td>${a.wordCount.toLocaleString()}+</td>
+    </tr>`;
+  }
+  h += `</table>
+    <div style="margin-top:20px; padding:16px; background:var(--mist); border-radius:12px; border-left:4px solid var(--accent);">
+      <strong>Why blog content matters for Comet:</strong> With only 3 blog articles currently indexed, Comet has near-zero organic presence for discovery queries ("best sneakers under 5000", "Indian sneaker brands", "sneakers for college"). A competitor like VegNonVeg drives thousands of monthly organic visits through content. The 8 articles planned across Months 2–3 of the roadmap would begin establishing topical authority in the Indian sneaker vertical.
+    </div>
+  </div>`;
+
+  // ── Content Calendar ──
+  h += `<div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Content Calendar — 90-Day Plan</h2>
+    <p style="margin-bottom:16px;">8 keyword-targeted articles planned across Months 2–3, targeting a mix of commercial and informational queries.</p>
+    <table class="t">
+      <tr><th>Week</th><th>Article</th><th>Target Keyword</th><th>Intent</th><th>Difficulty</th><th>Words</th><th>Status</th></tr>`;
+  for (const c of D.contentCalendar) {
+    const statusColor = c.status === "Published" ? "pass" : "info";
+    h += `<tr>
+      <td>Week ${c.week}</td>
+      <td><strong>${esc(c.article)}</strong></td>
+      <td class="small">${esc(c.keyword)}</td>
+      <td>${esc(c.intent)}</td>
+      <td>${esc(c.difficulty)}</td>
+      <td>${c.wordCount.toLocaleString()}+</td>
+      <td><span class="badge ${statusColor}">${esc(c.status)}</span></td>
+    </tr>`;
+  }
+  h += `</table></div>`;
+
+  // ── Page Size Analysis ──
+  h += `<div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Page Weight Analysis — Top 10 Heaviest Pages</h2>
+    <p style="margin-bottom:16px;">Large page payloads hurt Core Web Vitals and mobile user experience. Pages above 800 KB should be optimised with lazy-loading, image format conversion, and JS deferral.</p>
+    <table class="t">
+      <tr><th>Page</th><th>Type</th><th>Size</th><th>Assessment</th></tr>`;
+  for (const p of D.pageSizes) {
+    const status = p.kb > 1000 ? "fail" : p.kb > 600 ? "warn" : "pass";
+    const label = p.kb > 1000 ? "Critical" : p.kb > 600 ? "Heavy" : "OK";
+    h += `<tr>
+      <td class="url small">${esc(p.url || "/")}</td>
+      <td>${esc(p.kind)}</td>
+      <td><strong>${p.kb} KB</strong></td>
+      <td><span class="badge ${status}">${label}</span></td>
+    </tr>`;
+  }
+  h += `</table>
+    <p style="margin-top:16px; font-size:9.5pt; color:var(--muted);">Note: These sizes reflect the HTML payload only, not full page load with images and scripts. Actual transfer size will be higher.</p>
+  </div>`;
+
   // ── Disclaimer footer ──
   h += `<div class="page" style="page-break-after:avoid;">
     <h2 style="font-size:28px; margin-bottom:16px;">Methodology & Disclaimer</h2>
