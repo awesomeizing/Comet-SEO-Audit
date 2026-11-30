@@ -233,8 +233,59 @@ const internalLinking = [
   { from: "Product pages", to: "/pages/care, /pages/returns-and-exchanges", why: "Build trust signals and reduce bounce with utility page links" },
 ];
 
+// ── Blog Articles ──
+const blogArticles = [
+  {
+    title: "Best Sneakers Under ₹5,000 in India (2025 Buyer's Guide)",
+    slug: "best-sneakers-under-5000-india",
+    keyword: "best sneakers under 5000 India",
+    intent: "Commercial / Informational",
+    wordCount: 1750,
+    description: "Complete buying guide covering construction, materials, style pairing, care, and cost-of-ownership at the ₹5,000 bracket.",
+    file: "blog-articles/01-best-sneakers-under-5000-india.md",
+  },
+  {
+    title: "The 7 Best Indian Sneaker Brands of 2025 (Homegrown Picks That Actually Deliver)",
+    slug: "best-indian-sneaker-brands-2025",
+    keyword: "Indian sneaker brands",
+    intent: "Informational",
+    wordCount: 1900,
+    description: "Brand-by-brand breakdown of India's top homegrown sneaker brands with honest assessment of construction, design, and positioning.",
+    file: "blog-articles/02-best-indian-sneaker-brands-2025.md",
+  },
+  {
+    title: "Sneakers for College Students in India: What to Buy, What to Skip",
+    slug: "sneakers-for-college-students-india",
+    keyword: "sneakers for college students India",
+    intent: "Informational",
+    wordCount: 1600,
+    description: "Campus-specific sneaker guide with regional Indian context, monsoon advice, budget planning, and care instructions.",
+    file: "blog-articles/03-sneakers-for-college-students-india.md",
+  },
+];
+
+// ── Content Calendar (Month 2 targets) ──
+const contentCalendar = [
+  { week: 6, article: "Best Sneakers Under ₹5,000 in India", keyword: "best sneakers under 5000 India", intent: "Commercial", difficulty: "Medium", wordCount: 1500, status: "Published" },
+  { week: 6, article: "7 Best Indian Sneaker Brands of 2025", keyword: "Indian sneaker brands", intent: "Informational", difficulty: "Medium", wordCount: 1500, status: "Published" },
+  { week: 7, article: "Sneakers for College Students in India", keyword: "sneakers for college students India", intent: "Informational", difficulty: "Low", wordCount: 1200, status: "Published" },
+  { week: 7, article: "How to Clean White Sneakers (And Keep Them Clean)", keyword: "how to clean white sneakers India", intent: "Informational", difficulty: "Low", wordCount: 1000, status: "Planned" },
+  { week: 9, article: "Best White Sneakers for Men in India 2025", keyword: "white sneakers men India", intent: "Commercial", difficulty: "Medium", wordCount: 1200, status: "Planned" },
+  { week: 9, article: "Comet Sneakers: An Honest Review", keyword: "comet sneakers review", intent: "Informational", difficulty: "Low", wordCount: 1000, status: "Planned" },
+  { week: 10, article: "Everyday Sneaker Style Guide for Indian Men", keyword: "everyday sneakers men India", intent: "Informational", difficulty: "Medium", wordCount: 1500, status: "Planned" },
+  { week: 10, article: "Running Shoes vs Lifestyle Sneakers: What's the Difference?", keyword: "running shoes vs sneakers", intent: "Informational", difficulty: "Medium", wordCount: 1200, status: "Planned" },
+];
+
+// ── Page size breakdown for chart ──
+const pageSizes = pages.filter(p => p.bytes > 0).map(p => ({
+  url: p.url.replace("https://www.wearcomet.com", ""),
+  bytes: p.bytes,
+  kb: Math.round(p.bytes / 1024),
+  kind: p.kind,
+})).sort((a, b) => b.bytes - a.bytes).slice(0, 10);
+
 // ── Export ──
-module.exports = { brand, sitemap, lighthouse, pages: auditRows, stats, issues, competitors, robotsTxt, roadmap, keywords, techChecklist, metaRecs, internalLinking, crawl };
+module.exports = { brand, sitemap, lighthouse, pages: auditRows, stats, issues, competitors, robotsTxt, roadmap, keywords, techChecklist, metaRecs, internalLinking, crawl, blogArticles, contentCalendar, pageSizes };
 
 // ── Self-validation ──
 const required = ["brand","sitemap","lighthouse","pages","stats","issues","competitors","robotsTxt","roadmap","keywords","techChecklist","metaRecs","internalLinking"];
@@ -243,4 +294,5 @@ for (const k of required) {
 }
 if (module.exports.pages.length < 10) { console.error(`VALIDATION FAIL: only ${module.exports.pages.length} audit rows`); process.exit(1); }
 if (module.exports.issues.length < 5) { console.error("VALIDATION FAIL: fewer than 5 issues"); process.exit(1); }
-console.log(`data.js OK — ${module.exports.pages.length} pages, ${module.exports.issues.length} issues, ${module.exports.keywords.length} keywords`);
+if (module.exports.blogArticles.length < 3) { console.error("VALIDATION FAIL: fewer than 3 blog articles"); process.exit(1); }
+console.log(`data.js OK — ${module.exports.pages.length} pages, ${module.exports.issues.length} issues, ${module.exports.keywords.length} keywords, ${module.exports.blogArticles.length} blog articles`);
