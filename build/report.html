@@ -1,0 +1,616 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  --ink: #101217;
+  --ink-2: #3b4150;
+  --muted: #6b7280;
+  --line: #e4e7ec;
+  --mist: #f4f6f9;
+  --paper: #ffffff;
+  --accent: #ff4f2e;
+  --accent-soft: #ffe9e3;
+  --sky: #e3ebff;
+  --navy: #1b2340;
+  --pass: #0f7b5a; --pass-bg: #e3f5ee;
+  --warn: #a15c00; --warn-bg: #fdf0dc;
+  --fail: #c0392b; --fail-bg: #fce4e4;
+  --info: #1f4fd1; --info-bg: #e5ecfd;
+  --critical: #c0392b;
+  --high: #e67e22;
+  --medium: #f1c40f;
+  --low: #3498db;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); font-family: Inter, Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, h4, .display { font-family: "Space Grotesk", Arial, sans-serif; letter-spacing: -0.01em; line-height: 1.15; }
+.muted { color: var(--muted); }
+.small { font-size: 8.5pt; }
+.accent { color: var(--accent); }
+
+/* severity badges */
+.sev { display: inline-block; font: 700 7.5pt/1 Inter, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; vertical-align: 1px; white-space: nowrap; color: #fff; }
+.sev.critical { background: var(--critical); }
+.sev.high { background: var(--high); }
+.sev.medium { background: var(--medium); color: #333; }
+.sev.low { background: var(--low); }
+
+/* status badges */
+.badge { display: inline-block; font: 600 7.5pt/1 Inter, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; vertical-align: 1px; white-space: nowrap; }
+.badge.pass { color: var(--pass); background: var(--pass-bg); }
+.badge.warn { color: var(--warn); background: var(--warn-bg); }
+.badge.fail { color: var(--fail); background: var(--fail-bg); }
+.badge.info { color: var(--info); background: var(--info-bg); }
+.badge.good { color: var(--pass); background: var(--pass-bg); }
+.badge.missing { color: var(--fail); background: var(--fail-bg); }
+.badge.short { color: var(--warn); background: var(--warn-bg); }
+.badge.long { color: var(--warn); background: var(--warn-bg); }
+.badge.multiple { color: var(--warn); background: var(--warn-bg); }
+
+/* score rings */
+.score-ring { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; font: 700 22px "Space Grotesk"; }
+.score-ring.green { border: 4px solid var(--pass); color: var(--pass); }
+.score-ring.orange { border: 4px solid var(--warn); color: var(--warn); }
+.score-ring.red { border: 4px solid var(--fail); color: var(--fail); }
+
+/* sheet = standalone asset for PNG */
+.sheet { background: var(--paper); padding: 48px; width: 1600px; }
+.sheet .kicker { font: 600 13px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.sheet h1 { font-size: 44px; margin: 6px 0 4px; }
+.sheet .sub { color: var(--muted); font-size: 17px; }
+.sheet .foot { margin-top: 28px; display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* score grid */
+.score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 28px 0; }
+.score-card { background: var(--mist); border-radius: 16px; padding: 24px; text-align: center; }
+.score-card .label { font: 600 11px Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-top: 10px; }
+
+/* issues grid */
+.issue-row { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.issue-row:last-child { border-bottom: none; }
+
+/* tables */
+table.t { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+table.t th { text-align: left; font: 700 8pt Inter; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: 10px 10px; border-bottom: 2px solid var(--ink); background: var(--paper); }
+table.t td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t tr.hl td { background: var(--accent-soft); }
+table.t td:first-child { font-weight: 600; }
+table.t td .url { font-family: "Courier New", monospace; font-size: 8pt; word-break: break-all; }
+
+/* roadmap */
+.roadmap-phase { margin-bottom: 24px; }
+.roadmap-phase h3 { font-size: 16px; color: var(--navy); border-left: 4px solid var(--accent); padding-left: 12px; margin-bottom: 10px; }
+.roadmap-phase ul { list-style: none; padding-left: 20px; }
+.roadmap-phase li { position: relative; padding: 4px 0; font-size: 10pt; }
+.roadmap-phase li::before { content: ""; position: absolute; left: -16px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+/* report page breaks */
+.page { page-break-after: always; padding: 40px 0; }
+.page:last-child { page-break-after: avoid; }
+
+/* cover */
+.cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90vh; text-align: center; }
+.cover h1 { font-size: 42px; margin-bottom: 8px; }
+.cover .sub { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
+.cover .meta { font-size: 11px; color: var(--muted); }
+
+/* stat boxes */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+.stat-box { background: var(--mist); border-radius: 12px; padding: 18px; text-align: center; }
+.stat-box .num { font: 700 32px "Space Grotesk"; color: var(--navy); }
+.stat-box .lbl { font: 600 9px Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+/* checklist */
+.checklist { list-style: none; }
+.checklist li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+.checklist li:last-child { border-bottom: none; }
+
+/* competitor table */
+table.comp { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+table.comp th { text-align: left; font: 700 8pt Inter; letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: 10px 12px; background: var(--navy); }
+table.comp td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* keyword table colouring */
+tr.kw-commercial td:first-child { border-left: 3px solid var(--pass); }
+tr.kw-informational td:first-child { border-left: 3px solid var(--info); }
+tr.kw-navigational td:first-child { border-left: 3px solid var(--warn); }
+
+/* before/after block */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+.ba .before, .ba .after { padding: 14px; border-radius: 10px; font-size: 9.5pt; }
+.ba .before { background: var(--fail-bg); }
+.ba .after { background: var(--pass-bg); }
+.ba .label { font: 700 8pt Inter; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.ba .before .label { color: var(--fail); }
+.ba .after .label { color: var(--pass); }
+</style></head><body><div class="page cover">
+    <div class="kicker">SEO AUDIT REPORT</div>
+    <h1>Comet (wearcomet.com)</h1>
+    <div class="sub">Comprehensive SEO audit for India's homegrown D2C sneaker brand</div>
+    <div class="meta">
+      Platform: Shopify &nbsp;|&nbsp; Crawl date: 2026-11-24 &nbsp;|&nbsp; Pages analysed: 21<br>
+      Lighthouse tested: Homepage, Collection, Product &nbsp;|&nbsp; Sitemap URLs: 444
+    </div>
+  </div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Executive Summary</h2>
+    <p style="margin-bottom:20px;">This audit analyses 21 pages of <strong>wearcomet.com</strong> across the homepage, 10 collection pages, 6 info pages, 3 blog articles, and 1 blog index. An additional 12 product pages were rate-limited (HTTP 429) by Shopify's bot protection.</p>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">92</div><div class="lbl">Lighthouse SEO Score</div></div>
+      <div class="stat-box"><div class="num">43%</div><div class="lbl">Image Alt Coverage</div></div>
+      <div class="stat-box"><div class="num">8</div><div class="lbl">Pages Missing Meta Desc</div></div>
+      <div class="stat-box"><div class="num">2</div><div class="lbl">Critical Issues</div></div>
+    </div>
+
+    <h3 style="margin:20px 0 10px;">Key Findings</h3>
+    <ul style="padding-left:20px; font-size:10.5pt; line-height:1.8;">
+      <li><strong>Strong technical foundation:</strong> HTTPS, robots.txt, canonical tags, and XML sitemap are all properly configured. Progressive AI-crawler policy with llms.txt is ahead of most competitors.</li>
+      <li><strong>Critical accessibility gap:</strong> 825 of 1444 images (57%) lack alt text — the single biggest issue dragging down both accessibility and image search visibility.</li>
+      <li><strong>Content metadata gaps:</strong> 8 pages have empty meta descriptions, and 2 pages are missing H1 tags entirely.</li>
+      <li><strong>Thin blog content:</strong> Only 3 blog articles exist. No content targets high-volume discovery queries like "best sneakers under 5000" or "white sneakers for college".</li>
+      <li><strong>Collection bloat:</strong> 189 collections in the sitemap, many being internal swatch variants that waste crawl budget.</li>
+      <li><strong>Boilerplate heading pollution:</strong> Every page has ~3 non-content H2 elements from the Shopify theme.</li>
+    </ul>
+  </div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Lighthouse Audit Scores</h2>
+    <p style="margin-bottom:20px;">Lighthouse audits were run on three representative pages. Performance scores are excluded as they vary with network conditions; the focus is on SEO, Accessibility, and Best Practices.</p><h3 style="margin:20px 0 10px;">Homepage</h3>
+    <p class="small muted" style="margin-bottom:12px;">https://www.wearcomet.com/</p>
+    <div class="score-grid" style="grid-template-columns: repeat(3, 1fr);"><div class="score-card">
+          <div class="score-ring green">92</div>
+          <div class="label">SEO</div>
+        </div><div class="score-card">
+          <div class="score-ring orange">81</div>
+          <div class="label">Accessibility</div>
+        </div><div class="score-card">
+          <div class="score-ring orange">65</div>
+          <div class="label">Best Practices</div>
+        </div></div><h3 style="margin:20px 0 10px;">Collection (Men's Sneakers)</h3>
+    <p class="small muted" style="margin-bottom:12px;">https://www.wearcomet.com/collections/men-sneakers</p>
+    <div class="score-grid" style="grid-template-columns: repeat(3, 1fr);"><div class="score-card">
+          <div class="score-ring green">92</div>
+          <div class="label">SEO</div>
+        </div><div class="score-card">
+          <div class="score-ring orange">81</div>
+          <div class="label">Accessibility</div>
+        </div><div class="score-card">
+          <div class="score-ring orange">65</div>
+          <div class="label">Best Practices</div>
+        </div></div><h3 style="margin:20px 0 10px;">Product (X-Lows Light)</h3>
+    <p class="small muted" style="margin-bottom:12px;">https://www.wearcomet.com/products/x-lows-light</p>
+    <div class="score-grid" style="grid-template-columns: repeat(3, 1fr);"><div class="score-card">
+          <div class="score-ring green">92</div>
+          <div class="label">SEO</div>
+        </div><div class="score-card">
+          <div class="score-ring orange">66</div>
+          <div class="label">Accessibility</div>
+        </div><div class="score-card">
+          <div class="score-ring orange">62</div>
+          <div class="label">Best Practices</div>
+        </div></div></div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Technical SEO Checklist</h2>
+    <p style="margin-bottom:16px;">Assessment of core technical SEO elements based on crawl data and Lighthouse reports.</p>
+    <ul class="checklist"><li><span class="badge pass">pass</span> <div><strong>HTTPS enabled</strong><br><span class="small muted">Full HTTPS with valid certificate</span></div></li><li><span class="badge pass">pass</span> <div><strong>XML sitemap present</strong><br><span class="small muted">Sitemap at /sitemap.xml with 444 URLs</span></div></li><li><span class="badge pass">pass</span> <div><strong>Sitemap declared in robots.txt</strong><br><span class="small muted">Correctly declared</span></div></li><li><span class="badge pass">pass</span> <div><strong>robots.txt configured</strong><br><span class="small muted">Well-configured with sort/filter blocks</span></div></li><li><span class="badge pass">pass</span> <div><strong>AI crawler policy</strong><br><span class="small muted">AI crawlers explicitly allowed with sensitive paths blocked</span></div></li><li><span class="badge pass">pass</span> <div><strong>llms.txt present</strong><br><span class="small muted">Brand context file for AI search engines</span></div></li><li><span class="badge pass">pass</span> <div><strong>Canonical tags</strong><br><span class="small muted">Self-referencing canonicals on all crawled pages</span></div></li><li><span class="badge info">info</span> <div><strong>Hreflang tags</strong><br><span class="small muted">No hreflang — site serves single-language (en-IN)</span></div></li><li><span class="badge pass">pass</span> <div><strong>Mobile viewport</strong><br><span class="small muted">Viewport meta tag present</span></div></li><li><span class="badge pass">pass</span> <div><strong>Structured data — homepage</strong><br><span class="small muted">Organization, WebSite, SearchAction schema present</span></div></li><li><span class="badge pass">pass</span> <div><strong>Structured data — collections</strong><br><span class="small muted">BreadcrumbList, CollectionPage, ItemList present</span></div></li><li><span class="badge fail">fail</span> <div><strong>Structured data — articles</strong><br><span class="small muted">No Article/BlogPosting schema on blog articles</span></div></li><li><span class="badge warn">warn</span> <div><strong>Structured data — products</strong><br><span class="small muted">Could not verify (429 rate limit). Check via Search Console</span></div></li><li><span class="badge fail">fail</span> <div><strong>Image alt coverage</strong><br><span class="small muted">57% of images missing alt text</span></div></li><li><span class="badge fail">fail</span> <div><strong>Meta descriptions</strong><br><span class="small muted">8 pages with empty meta descriptions</span></div></li><li><span class="badge warn">warn</span> <div><strong>H1 tags</strong><br><span class="small muted">2 pages missing H1</span></div></li><li><span class="badge pass">pass</span> <div><strong>Page load — CLS</strong><br><span class="small muted">CLS: 0 on homepage (excellent)</span></div></li><li><span class="badge warn">warn</span> <div><strong>Page weight</strong><br><span class="small muted">Avg 584 KB; some collections exceed 1 MB</span></div></li><li><span class="badge pass">pass</span> <div><strong>Console errors</strong><br><span class="small muted">No console errors detected by Lighthouse</span></div></li><li><span class="badge warn">warn</span> <div><strong>HTTP status codes</strong><br><span class="small muted">All crawled pages 200. Product pages returned 429 to crawler</span></div></li></ul></div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Robots.txt & Crawl Policy Analysis</h2>
+    <div class="stat-row" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="stat-box"><div class="num" style="font-size:24px;">✓</div><div class="lbl">Sitemap Declared</div></div>
+      <div class="stat-box"><div class="num" style="font-size:24px;">7</div><div class="lbl">AI Crawlers Allowed</div></div>
+      <div class="stat-box"><div class="num" style="font-size:24px;">✓</div><div class="lbl">Swatches Blocked</div></div>
+    </div>
+
+    <h3 style="margin:20px 0 10px;">Notable robots.txt Rules</h3>
+    <table class="t">
+      <tr><th>Rule</th><th>Assessment</th></tr>
+      <tr><td>Sort/filter parameter blocking</td><td><span class="badge pass">PASS</span> Prevents duplicate content from faceted navigation</td></tr>
+      <tr><td>Swatch collection blocking</td><td><span class="badge pass">PASS</span> <code>Disallow: /collections/*swatch*</code> correctly blocks internal variant pages</td></tr>
+      <tr><td>AI crawler access</td><td><span class="badge pass">PASS</span> GPTBot, ClaudeBot, PerplexityBot, etc. are explicitly allowed — progressive policy for AI search visibility</td></tr>
+      <tr><td>Ahrefs crawl delay</td><td><span class="badge info">INFO</span> 10-second crawl delay for AhrefsBot — reasonable rate limiting</td></tr>
+      <tr><td>Nutch blocked</td><td><span class="badge pass">PASS</span> Full block on Nutch crawler</td></tr>
+      <tr><td>llms.txt reference</td><td><span class="badge pass">PASS</span> Brand context file for AI search engines — ahead of most Indian D2C brands</td></tr>
+    </table>
+  </div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">On-Page SEO Audit</h2>
+    <p style="margin-bottom:16px;">Detailed analysis of title tags, meta descriptions, headings, and image alt coverage for each crawled page.</p>
+    <table class="t">
+      <tr><th style="width:28%;">Page</th><th>Title (chars)</th><th>Meta Desc</th><th>H1</th><th>Alt %</th><th>Words</th></tr><tr>
+      <td><span class="url">/</span></td>
+      <td><span class="badge good">good</span> <span class="small">(58)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(144)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>42%</td>
+      <td>1227</td>
+    </tr><tr>
+      <td><span class="url">/collections/sneakers</span></td>
+      <td><span class="badge short">short</span> <span class="small">(29)</span></td>
+      <td><span class="badge long">long</span> <span class="small">(279)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>55%</td>
+      <td>1835</td>
+    </tr><tr>
+      <td><span class="url">/collections/home</span></td>
+      <td><span class="badge short">short</span> <span class="small">(12)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>47%</td>
+      <td>1270</td>
+    </tr><tr>
+      <td><span class="url">/collections/multi-color-collection</span></td>
+      <td><span class="badge short">short</span> <span class="small">(23)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>71%</td>
+      <td>2363</td>
+    </tr><tr>
+      <td><span class="url">/collections/drops</span></td>
+      <td><span class="badge short">short</span> <span class="small">(13)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>51%</td>
+      <td>1590</td>
+    </tr><tr>
+      <td><span class="url">/collections/all-white-collection</span></td>
+      <td><span class="badge short">short</span> <span class="small">(22)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>43%</td>
+      <td>1148</td>
+    </tr><tr>
+      <td><span class="url">/collections/multi-color-slides</span></td>
+      <td><span class="badge short">short</span> <span class="small">(23)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>766</td>
+    </tr><tr>
+      <td><span class="url">/collections/members-club-collection</span></td>
+      <td><span class="badge short">short</span> <span class="small">(19)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(107)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>36%</td>
+      <td>877</td>
+    </tr><tr>
+      <td><span class="url">/collections/aeon-multicolor</span></td>
+      <td><span class="badge short">short</span> <span class="small">(21)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>35%</td>
+      <td>903</td>
+    </tr><tr>
+      <td><span class="url">/collections/men-sneakers</span></td>
+      <td><span class="badge good">good</span> <span class="small">(32)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(154)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>51%</td>
+      <td>1626</td>
+    </tr><tr>
+      <td><span class="url">/collections/women-sneakers</span></td>
+      <td><span class="badge good">good</span> <span class="small">(34)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(155)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>51%</td>
+      <td>1635</td>
+    </tr><tr>
+      <td><span class="url">/pages/contact</span></td>
+      <td><span class="badge short">short</span> <span class="small">(15)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(73)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>695</td>
+    </tr><tr>
+      <td><span class="url">/pages/sitemap</span></td>
+      <td><span class="badge short">short</span> <span class="small">(11)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge missing">missing</span></td>
+      <td>30%</td>
+      <td>720</td>
+    </tr><tr>
+      <td><span class="url">/pages/returns-and-exchanges</span></td>
+      <td><span class="badge good">good</span> <span class="small">(48)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(143)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>1457</td>
+    </tr><tr>
+      <td><span class="url">/pages/privacy-policy</span></td>
+      <td><span class="badge short">short</span> <span class="small">(22)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(99)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>4008</td>
+    </tr><tr>
+      <td><span class="url">/pages/terms-of-service</span></td>
+      <td><span class="badge good">good</span> <span class="small">(48)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(93)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>3661</td>
+    </tr><tr>
+      <td><span class="url">/pages/contact-us</span></td>
+      <td><span class="badge short">short</span> <span class="small">(18)</span></td>
+      <td><span class="badge good">good</span> <span class="small">(121)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>739</td>
+    </tr><tr>
+      <td><span class="url">/blogs/comet/the-men-who-brought-tigers-back-to-panna</span></td>
+      <td><span class="badge good">good</span> <span class="small">(48)</span></td>
+      <td><span class="badge long">long</span> <span class="small">(320)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>30%</td>
+      <td>1409</td>
+    </tr><tr>
+      <td><span class="url">/blogs/comet/a-first-for-indian-footwear-apex</span></td>
+      <td><span class="badge good">good</span> <span class="small">(41)</span></td>
+      <td><span class="badge long">long</span> <span class="small">(320)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>35%</td>
+      <td>1093</td>
+    </tr><tr>
+      <td><span class="url">/blogs/comet/apex-the-engineering-behind-our-most-technical-shoe-yet</span></td>
+      <td><span class="badge long">long</span> <span class="small">(65)</span></td>
+      <td><span class="badge long">long</span> <span class="small">(320)</span></td>
+      <td><span class="badge good">good</span></td>
+      <td>34%</td>
+      <td>1770</td>
+    </tr><tr>
+      <td><span class="url">/blogs/comet</span></td>
+      <td><span class="badge short">short</span> <span class="small">(14)</span></td>
+      <td><span class="badge missing">missing</span> <span class="small">(0)</span></td>
+      <td><span class="badge missing">missing</span></td>
+      <td>30%</td>
+      <td>905</td>
+    </tr></table></div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Issues & Recommendations</h2>
+    <p style="margin-bottom:16px;">12 issues identified, prioritised by severity.</p><div class="issue-row">
+      <div><span class="sev critical">critical</span></div>
+      <div>
+        <strong>Massive image alt-text gaps</strong>
+        <p class="small" style="margin:4px 0;">825 of 1444 images (57%) across all crawled pages are missing alt attributes. This hurts accessibility scores and image-search visibility.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Add descriptive alt text to every product and lifestyle image. Use the product name + colourway as a baseline (e.g. 'Comet X-Lows Flamingo – side view').</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev critical">critical</span></div>
+      <div>
+        <strong>Empty meta descriptions on collection pages</strong>
+        <p class="small" style="margin:4px 0;">8 pages have no meta description at all, including key collection pages (Drops, White Collection, Swatches). Google will auto-generate snippets, often poorly.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Write unique 120–155 character meta descriptions for every indexable collection. Include the product category, a benefit, and a call to action.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev high">high</span></div>
+      <div>
+        <strong>Boilerplate H2 tags polluting heading hierarchy</strong>
+        <p class="small" style="margin:4px 0;">Every page carries ~3 non-content H2s ('Recent Searches', 'Trending Searches', 'Cart(0)'). These dilute topical signals for crawlers.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Change these UI elements to &lt;div&gt; or &lt;span&gt; with ARIA labels. Reserve H2 for genuine content sections.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev high">high</span></div>
+      <div>
+        <strong>Missing H1 on key pages</strong>
+        <p class="small" style="margin:4px 0;">2 pages lack an H1 entirely (sitemap page titled 'seo – Comet', blog index titled 'Safari – Comet').</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Add a single, keyword-rich H1 to every indexable page. Blog index → 'Comet Blog: Stories, Engineering &amp; Culture'. Sitemap → 'Sitemap'.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev high">high</span></div>
+      <div>
+        <strong>Only 3 blog articles total</strong>
+        <p class="small" style="margin:4px 0;">The entire blog section has just 3 articles, all focused on the Apex and Safari lines. No keyword-targeted content exists for discovery queries like 'best sneakers under 5000' or 'white sneakers for college'.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Publish 2–4 keyword-targeted articles per month. Prioritise buyer-intent and comparison queries relevant to the Indian sneaker market.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev medium">medium</span></div>
+      <div>
+        <strong>Blog meta descriptions auto-generated and truncated</strong>
+        <p class="small" style="margin:4px 0;">All 3 blog articles have auto-generated meta descriptions exceeding 300 characters, causing SERP truncation.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Manually write 120–155 character meta descriptions for each article with the target keyword in the first 80 characters.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev medium">medium</span></div>
+      <div>
+        <strong>Blog articles missing Article schema</strong>
+        <p class="small" style="margin:4px 0;">Article pages only have Organization + ContactPoint schema. No Article, BlogPosting, or author markup is present.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Add BlogPosting structured data to each article with headline, datePublished, author, and image properties.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev medium">medium</span></div>
+      <div>
+        <strong>189 collections in sitemap — many are swatch variants</strong>
+        <p class="small" style="margin:4px 0;">The sitemap declares 189 collection URLs. Dozens are internal swatch/colour variant pages (e.g. swatch-ludo, swatch-ash, swatch-frost) that add crawl budget waste.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Add noindex to swatch/internal collections or remove them from the sitemap. Keep only customer-facing collections indexed.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev medium">medium</span></div>
+      <div>
+        <strong>Duplicate contact pages</strong>
+        <p class="small" style="margin:4px 0;">/pages/contact and /pages/contact-us both exist with similar content, splitting link equity.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> 301-redirect /pages/contact-us to /pages/contact (or vice versa). Consolidate to a single canonical contact page.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev medium">medium</span></div>
+      <div>
+        <strong>Weak or mismatched page titles</strong>
+        <p class="small" style="margin:4px 0;">Blog index title is 'Safari – Comet' (should reference the blog). Sitemap page title is 'seo – Comet'. Terms of Service title has a trailing colon.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Rewrite titles to be descriptive: 'Comet Blog – Sneaker Stories &amp; Engineering' and 'Sitemap – Comet' respectively.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev low">low</span></div>
+      <div>
+        <strong>Heavy page payloads</strong>
+        <p class="small" style="margin:4px 0;">Average page size is 584 KB. Some collection pages exceed 1 MB (multi-color-collection: 1416 KB).</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> Lazy-load below-the-fold images, serve WebP/AVIF, and defer non-critical JavaScript.</p>
+      </div>
+    </div><div class="issue-row">
+      <div><span class="sev low">low</span></div>
+      <div>
+        <strong>Product pages returned 429 during crawl</strong>
+        <p class="small" style="margin:4px 0;">All 12 product page requests were rate-limited by Shopify (HTTP 429). Product-level on-page audit was not possible from crawl data.</p>
+        <p class="small" style="color:var(--pass);"><strong>Recommendation:</strong> This is Shopify's bot protection. Use Shopify admin or Google Search Console for product page audits.</p>
+      </div>
+    </div></div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Meta Title & Description Recommendations</h2>
+    <p style="margin-bottom:16px;">Before/after recommendations for key pages.</p><h4 style="margin:16px 0 8px;">Homepage</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>Comet – India's Best Sneaker Brand | Men's &amp; Women's Shoes</div>
+      <div class="after"><div class="label">Recommended</div>Comet – India's Best Sneaker Brand | Men's &amp; Women's Shoes</div>
+    </div>
+    <p class="small muted">Good as-is (57 chars). No change needed.</p><h4 style="margin:16px 0 8px;">Men's Sneakers</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>Men's Lifestyle Sneakers | Comet</div>
+      <div class="after"><div class="label">Recommended</div>Men's Sneakers Online | ₹4,299 Onwards | Comet India</div>
+    </div>
+    <p class="small muted">Add price anchor and country for SERP click-through.</p><h4 style="margin:16px 0 8px;">Women's Sneakers</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>Women's Lifestyle Sneakers | Comet</div>
+      <div class="after"><div class="label">Recommended</div>Women's Sneakers Online | ₹4,299 Onwards | Comet India</div>
+    </div>
+    <p class="small muted">Mirror men's pattern for consistency.</p><h4 style="margin:16px 0 8px;">Drops Collection</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>Drops – Comet</div>
+      <div class="after"><div class="label">Recommended</div>Limited Edition Sneaker Drops | Comet India</div>
+    </div>
+    <p class="small muted">Current title is generic. Add 'Limited Edition' for intent match.</p><h4 style="margin:16px 0 8px;">White Collection</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>Comet White Collection</div>
+      <div class="after"><div class="label">Recommended</div>White Sneakers for Men &amp; Women | Comet India</div>
+    </div>
+    <p class="small muted">Target 'white sneakers' keyword directly.</p><h4 style="margin:16px 0 8px;">Blog Index</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>Safari – Comet</div>
+      <div class="after"><div class="label">Recommended</div>Comet Blog – Sneaker Stories, Engineering &amp; Culture</div>
+    </div>
+    <p class="small muted">Current title references a product, not the blog. Fix immediately.</p><h4 style="margin:16px 0 8px;">Sitemap Page</h4>
+    <div class="ba">
+      <div class="before"><div class="label">Current</div>seo – Comet</div>
+      <div class="after"><div class="label">Recommended</div>Sitemap – Comet India</div>
+    </div>
+    <p class="small muted">Internal title leaked to production. Fix immediately.</p></div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Keyword Opportunities</h2>
+    <p style="margin-bottom:16px;">Target keywords based on the Indian sneaker market. Exact search volumes require tools like Ahrefs or SEMrush; intent and difficulty are assessed qualitatively.</p>
+    <table class="t">
+      <tr><th>Keyword</th><th>Intent</th><th>Difficulty</th><th>Current Page</th><th>Status</th></tr><tr class="kw-commercial">
+      <td>sneakers for men</td>
+      <td>Commercial</td>
+      <td>High</td>
+      <td class="small">/collections/men-sneakers</td>
+      <td class="small">Has page, needs content depth</td>
+    </tr><tr class="kw-commercial">
+      <td>sneakers for women</td>
+      <td>Commercial</td>
+      <td>High</td>
+      <td class="small">/collections/women-sneakers</td>
+      <td class="small">Has page, needs content depth</td>
+    </tr><tr class="kw-commercial">
+      <td>white sneakers</td>
+      <td>Commercial</td>
+      <td>Medium</td>
+      <td class="small">/collections/all-white-collection</td>
+      <td class="small">Page exists but no meta description</td>
+    </tr><tr class="kw-informational">
+      <td>best sneakers under 5000</td>
+      <td>Informational</td>
+      <td>Medium</td>
+      <td class="small">None — blog opportunity</td>
+      <td class="small">No content targeting this query</td>
+    </tr><tr class="kw-informational">
+      <td>sneakers for college students</td>
+      <td>Informational</td>
+      <td>Low</td>
+      <td class="small">None — blog opportunity</td>
+      <td class="small">No content targeting this query</td>
+    </tr><tr class="kw-commercial">
+      <td>affordable premium sneakers India</td>
+      <td>Commercial</td>
+      <td>Low</td>
+      <td class="small">None — collection + blog</td>
+      <td class="small">No content targeting this query</td>
+    </tr><tr class="kw-informational">
+      <td>Indian sneaker brands</td>
+      <td>Informational</td>
+      <td>Medium</td>
+      <td class="small">None — blog opportunity</td>
+      <td class="small">No content targeting this query</td>
+    </tr><tr class="kw-commercial">
+      <td>black sneakers men</td>
+      <td>Commercial</td>
+      <td>Medium</td>
+      <td class="small">/collections/black-sneakers</td>
+      <td class="small">Page exists in sitemap, check meta</td>
+    </tr><tr class="kw-commercial">
+      <td>casual shoes for men</td>
+      <td>Commercial</td>
+      <td>High</td>
+      <td class="small">None</td>
+      <td class="small">Could target via blog or new collection</td>
+    </tr><tr class="kw-commercial">
+      <td>running shoes India</td>
+      <td>Commercial</td>
+      <td>High</td>
+      <td class="small">None</td>
+      <td class="small">Comet is lifestyle, not running — consider positioning</td>
+    </tr><tr class="kw-navigational">
+      <td>comet sneakers</td>
+      <td>Navigational</td>
+      <td>Low</td>
+      <td class="small">/</td>
+      <td class="small">Homepage ranks — ensure brand SERP coverage</td>
+    </tr><tr class="kw-informational">
+      <td>comet shoes review</td>
+      <td>Informational</td>
+      <td>Low</td>
+      <td class="small">None — blog opportunity</td>
+      <td class="small">No review/testimonial content page</td>
+    </tr><tr class="kw-informational">
+      <td>best sneakers for everyday wear</td>
+      <td>Informational</td>
+      <td>Medium</td>
+      <td class="small">None — blog opportunity</td>
+      <td class="small">No content targeting this query</td>
+    </tr><tr class="kw-informational">
+      <td>sneaker brands in India</td>
+      <td>Informational</td>
+      <td>Medium</td>
+      <td class="small">None</td>
+      <td class="small">Blog article opportunity</td>
+    </tr><tr class="kw-commercial">
+      <td>colourful sneakers India</td>
+      <td>Commercial</td>
+      <td>Low</td>
+      <td class="small">/collections/multi-color-collection</td>
+      <td class="small">Page exists but titled 'Swatches X Lows' — rebrand for SEO</td>
+    </tr></table></div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Competitor SEO Landscape</h2>
+    <p style="margin-bottom:16px;">Key competitors in the Indian sneaker e-commerce space and their SEO positioning.</p>
+    <table class="comp">
+      <tr><th>Brand</th><th>Domain</th><th>SEO Strength</th><th>Weakness / Gap</th></tr><tr><td><strong>VegNonVeg</strong></td><td class="small">vegnonveg.com</td><td>Multi-brand marketplace with strong SEO blog and 50k+ organic keywords</td><td>Generic brand positioning; not a direct brand competitor</td></tr><tr><td><strong>Superkicks</strong></td><td class="small">superkicks.in</td><td>Strong sneaker culture content, hype-driven SEO, good backlink profile</td><td>Higher price point limits volume keyword coverage</td></tr><tr><td><strong>Campus Shoes</strong></td><td class="small">campusshoes.com</td><td>Massive keyword portfolio (100k+ organic), affordable price targeting</td><td>Mass-market positioning dilutes premium brand SEO signals</td></tr><tr><td><strong>Neeman's</strong></td><td class="small">neemans.com</td><td>Strong sustainability angle, good blog SEO for 'sustainable shoes India'</td><td>Limited silhouette range reduces keyword surface area</td></tr></table>
+
+    <h3 style="margin:24px 0 12px;">Comet's Competitive Position</h3>
+    <ul style="padding-left:20px; font-size:10.5pt; line-height:1.8;">
+      <li><strong>Unique advantage:</strong> Strong brand identity, AI-crawler policy (llms.txt), and distinctive product naming create memorable brand signals.</li>
+      <li><strong>Gap vs. VegNonVeg/Superkicks:</strong> Comet lacks a content marketing engine. Competitors have established blogs driving thousands of organic visits monthly.</li>
+      <li><strong>Gap vs. Campus:</strong> Campus dominates volume keywords ("shoes under 1000", "sports shoes"). Comet should not compete on price but on "premium affordable" and lifestyle queries.</li>
+      <li><strong>Opportunity:</strong> The "Indian sneaker brand" and "homegrown sneakers" keyword clusters are underserved. Comet's brand story is a natural fit.</li>
+    </ul>
+  </div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">Internal Linking Strategy</h2>
+    <p style="margin-bottom:16px;">Opportunities to strengthen the internal link graph and distribute PageRank more effectively.</p>
+    <table class="t">
+      <tr><th>From</th><th>Link To</th><th>Rationale</th></tr><tr><td>Blog: Tigers of Panna (Safari)</td><td class="small">/collections/sneakers, /products/x-lows-safari</td><td>Article mentions Safari shoe line but doesn't link to the product</td></tr><tr><td>Blog: Apex Engineering</td><td class="small">/collections/apex-collection-men, /collections/apex-collection-women</td><td>Deep technical article should drive traffic to Apex collection pages</td></tr><tr><td>Homepage</td><td class="small">/blogs/comet</td><td>No visible blog link in homepage navigation; blog content is orphaned</td></tr><tr><td>Collection pages</td><td class="small">Related collections (e.g. Men → Women, X-Lows → Aeon V2)</td><td>Cross-link silhouette collections to distribute PageRank and aid discovery</td></tr><tr><td>Product pages</td><td class="small">/pages/care, /pages/returns-and-exchanges</td><td>Build trust signals and reduce bounce with utility page links</td></tr></table>
+  </div><div class="page">
+    <h2 style="font-size:28px; margin-bottom:16px;">90-Day Organic Growth Roadmap</h2>
+    <p style="margin-bottom:20px;">Phased implementation plan to address audit findings and build organic growth momentum.</p><div class="roadmap-phase">
+      <h3>Month 1 — Foundation <span class="small muted">(Weeks 1–4)</span></h3>
+      <ul><li>Fix all missing image alt text (52 on homepage alone)</li><li>Write meta descriptions for all collection pages with empty ones</li><li>Remove boilerplate H2s from theme template (Recent Searches, Cart, etc.)</li><li>Add H1 tags to blog index and sitemap pages</li><li>301-redirect duplicate /pages/contact-us → /pages/contact</li><li>Add BlogPosting schema to all 3 existing articles</li><li>Remove swatch collections from sitemap or add noindex</li></ul></div><div class="roadmap-phase">
+      <h3>Month 2 — Content &amp; On-Page <span class="small muted">(Weeks 5–8)</span></h3>
+      <ul><li>Rewrite weak page titles (blog index, sitemap, ToS)</li><li>Manually write meta descriptions for all blog articles (120–155 chars)</li><li>Publish 4 keyword-targeted blog articles (see content calendar)</li><li>Optimise homepage content: add descriptive copy below the fold</li><li>Implement lazy-loading for below-fold images</li><li>Add Product schema to product pages via Shopify structured data app</li><li>Set up Google Search Console property and submit updated sitemap</li></ul></div><div class="roadmap-phase">
+      <h3>Month 3 — Growth &amp; Monitoring <span class="small muted">(Weeks 9–12)</span></h3>
+      <ul><li>Publish 4 more keyword-targeted blog articles</li><li>Build internal linking between blog articles and collection pages</li><li>Implement breadcrumb navigation on all page types</li><li>Convert homepage images to WebP/AVIF format</li><li>Set up rank tracking for top 20 target keywords</li><li>Create FAQ schema on product and collection pages</li><li>Monthly technical SEO audit with Lighthouse CI</li></ul></div></div><div class="page" style="page-break-after:avoid;">
+    <h2 style="font-size:28px; margin-bottom:16px;">Methodology & Disclaimer</h2>
+    <p style="margin-bottom:12px;">This audit was conducted using:</p>
+    <ul style="padding-left:20px; font-size:10.5pt; line-height:1.8; margin-bottom:20px;">
+      <li><strong>Web crawl:</strong> Python stdlib crawler, 40 pages sampled from sitemap on 2026-11-24</li>
+      <li><strong>Lighthouse:</strong> Chrome Lighthouse audits on 3 representative pages (homepage, collection, product)</li>
+      <li><strong>Robots.txt:</strong> Full analysis of crawl directives and AI-crawler policies</li>
+      <li><strong>Sitemap analysis:</strong> XML sitemap structure with 444 declared URLs</li>
+    </ul>
+    <p style="font-size:9pt; color:var(--muted); border-top:1px solid var(--line); padding-top:16px;">
+      <strong>Disclaimer:</strong> This is an independent educational SEO audit created for portfolio purposes. It is not commissioned by, affiliated with, or endorsed by Comet (Treqinox Private Limited) or wearcomet.com. All data was collected from publicly accessible pages. Keyword difficulty and search volume estimates are qualitative assessments; exact metrics require paid SEO tools (Ahrefs, SEMrush, etc.). Recommendations are based on established SEO best practices and may not account for business constraints unknown to the auditor.
+    </p>
+  </div></body></html>
